@@ -6,6 +6,7 @@ import {
   OG_DEFAULT,
   getAllContent,
   getArticle,
+  isIndexableArticle,
   trimTitle,
   absolute,
 } from "@/lib/content";
@@ -31,6 +32,15 @@ export async function generateMetadata({
   return {
     title: trimTitle(a.seoTitle),
     description: a.metaDescription,
+    ...(!isIndexableArticle(a)
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: { index: false, follow: true },
+          },
+        }
+      : {}),
     alternates: { canonical: url },
     openGraph: {
       type: "article",
