@@ -4,7 +4,7 @@ import OpenChatButton from "@/components/OpenChatButton";
 import { SITE_URL, LEGAL_OWNER, LEGAL_LOCATION, LEGAL_EMAIL } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sobre Nosotros y Carlos Lingan Borja | Cafetera Compacta",
+  title: "Sobre Nosotros y Carlos Eden Lingan Borja | Cafetera Compacta",
   description: `Conoce la misión de CafeteraCompacta.com y a su fundador ${LEGAL_OWNER}, domiciliado en ${LEGAL_LOCATION} (${LEGAL_EMAIL}).`,
   alternates: { canonical: `${SITE_URL}/sobre-nosotros/` },
 };

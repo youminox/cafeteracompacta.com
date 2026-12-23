@@ -43,13 +43,20 @@ export default function Footer() {
               Ver Top 9 Amazon
             </Link>
           </div>
-          <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs text-white/70">
-            <p className="font-bold text-white">Titular y Contacto Oficial:</p>
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs text-white/75">
+            <p className="font-bold text-white">Titularidad y Contacto Oficial:</p>
             <p className="mt-1">
-              <strong>{LEGAL_OWNER}</strong> · Domiciliado en {LEGAL_LOCATION}
+              Esta web es Propiedad de{" "}
+              <Link
+                href="/carlos-eden-lingan-borja/"
+                className="font-bold text-fxlime underline underline-offset-2 hover:text-white"
+              >
+                CARLOS EDEN LINGAN BORJA
+              </Link>
+              .
             </p>
-            <p className="mt-0.5">
-              Email:{" "}
+            <p className="mt-1 text-white/65">
+              Domiciliado en {LEGAL_LOCATION} · Email:{" "}
               <a
                 href={`mailto:${LEGAL_EMAIL}`}
                 className="text-fxlime hover:underline"
@@ -114,10 +121,19 @@ export default function Footer() {
       <div className="mt-8 border-t border-white/10">
         <div className="wrap flex flex-col gap-3 py-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
           <p>
-            © 2026 cafeteracompacta.com · {LEGAL_OWNER} ({LEGAL_LOCATION}) ·{" "}
-            {LEGAL_EMAIL}
+            © 2026 cafeteracompacta.com ·{" "}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="text-white/80 hover:text-fxlime hover:underline"
+            >
+              {LEGAL_OWNER}
+            </Link>{" "}
+            ({LEGAL_LOCATION}) · {LEGAL_EMAIL}
           </p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
+            <Link href="/carlos-eden-lingan-borja/" className="hover:text-white">
+              Propietario
+            </Link>
             <Link href="/sobre-nosotros/" className="hover:text-white">
               Sobre nosotros
             </Link>
