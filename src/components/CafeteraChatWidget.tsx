@@ -40,6 +40,13 @@ export interface ChatAmazonProductCard {
   subtitle: string;
   urlUS: string;
   urlES: string;
+  image?: string | null;
+  priceDisplay?: string | null;
+  listPriceDisplay?: string | null;
+  savingsPercentage?: number | null;
+  inStock?: boolean;
+  isOutOfStock?: boolean;
+  ctaLabel?: string | null;
 }
 
 interface ChatMessage {
@@ -341,6 +348,15 @@ export default function CafeteraChatWidget() {
     });
   };
 
+  const handleRegionChange = (next: AmazonStoreRegion) => {
+    setRegion(next);
+    try {
+      window.localStorage.setItem("cc_amazon_region", next);
+    } catch {
+      // ignore
+    }
+  };
+
   if (!isEnabled) return null;
   const lastMsg = messages[messages.length - 1];
   const storeName = region === "US" ? "Amazon.com" : "Amazon.es";
@@ -388,7 +404,7 @@ export default function CafeteraChatWidget() {
               <div className="hidden sm:flex items-center rounded-full bg-white/10 p-0.5 text-[10px] font-bold mr-1">
                 <button
                   type="button"
-                  onClick={() => setRegion("US")}
+                  onClick={() => handleRegionChange("US")}
                   className={`px-1.5 py-0.5 rounded-full cursor-pointer ${
                     region === "US" ? "bg-amber-400 text-slate-950" : "text-white/80"
                   }`}
@@ -397,7 +413,7 @@ export default function CafeteraChatWidget() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRegion("ES")}
+                  onClick={() => handleRegionChange("ES")}
                   className={`px-1.5 py-0.5 rounded-full cursor-pointer ${
                     region === "ES" ? "bg-amber-400 text-slate-950" : "text-white/80"
                   }`}
@@ -476,20 +492,91 @@ export default function CafeteraChatWidget() {
                     <div className="space-y-2 pl-1">
                       {m.recommendedProducts.map((prod) => {
                         const prodUrl = region === "ES" ? prod.urlES : prod.urlUS;
+                        const showLiveEsPrice =
+                          region === "ES" && Boolean(prod.priceDisplay);
+                        const hasDiscount =
+                          showLiveEsPrice &&
+                          typeof prod.savingsPercentage === "number" &&
+                          prod.savingsPercentage > 0;
+                        const ctaText =
+                          region === "ES" && prod.ctaLabel
+                            ? prod.ctaLabel
+                            : `Ver precio hoy en ${storeName}`;
+
                         return (
                           <div
                             key={prod.id}
                             className="rounded-2xl border border-amber-300/70 bg-amber-50/70 p-3 shadow-xs"
                           >
-                            <span className="inline-block rounded-full bg-amber-400/25 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
-                              {prod.badge}
-                            </span>
-                            <p className="mt-1 font-display text-xs font-extrabold text-slate-900 leading-snug">
-                              {prod.title}
-                            </p>
-                            <p className="mt-0.5 text-[11px] text-slate-600 line-clamp-2">
-                              {prod.subtitle}
-                            </p>
+                            <div className="flex items-start gap-2.5">
+                              {prod.image && (
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-200/80 bg-white p-1.5 shadow-2xs">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={prod.image}
+                                    alt={prod.title}
+                                    loading="lazy"
+                                    className="h-full w-full object-contain"
+                                    onError={(e) => {
+                                      const box = e.currentTarget.parentElement;
+                                      if (box) box.style.display = "none";
+                                    }}
+                                  />
+                                </div>
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <span className="inline-block rounded-full bg-amber-400/25 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
+                                  {prod.badge}
+                                </span>
+                                <p className="mt-1 font-display text-xs font-extrabold text-slate-900 leading-snug">
+                                  {prod.title}
+                                </p>
+                                <p className="mt-0.5 text-[11px] text-slate-600 line-clamp-2">
+                                  {prod.subtitle}
+                                </p>
+                              </div>
+                            </div>
+
+                            {(showLiveEsPrice ||
+                              (region === "ES" &&
+                                (prod.inStock || prod.isOutOfStock))) && (
+                              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200/70 bg-white/90 px-2.5 py-1.5">
+                                {showLiveEsPrice ? (
+                                  <div className="flex flex-wrap items-baseline gap-1.5">
+                                    <span className="font-display text-sm font-extrabold text-slate-950">
+                                      {prod.priceDisplay}
+                                    </span>
+                                    {prod.listPriceDisplay &&
+                                      prod.listPriceDisplay !==
+                                        prod.priceDisplay && (
+                                        <span className="text-[11px] text-slate-400 line-through">
+                                          {prod.listPriceDisplay}
+                                        </span>
+                                      )}
+                                    {hasDiscount && (
+                                      <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                                        -{prod.savingsPercentage}%
+                                      </span>
+                                    )}
+                                  </div>
+                                ) : (
+                                  <span className="text-[11px] font-semibold text-slate-600">
+                                    Amazon.es
+                                  </span>
+                                )}
+
+                                {region === "ES" && prod.isOutOfStock ? (
+                                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                                    ⚠ Temporalmente sin stock
+                                  </span>
+                                ) : region === "ES" && prod.inStock ? (
+                                  <span className="text-[10px] font-extrabold text-emerald-700">
+                                    ✓ En stock
+                                  </span>
+                                ) : null}
+                              </div>
+                            )}
+
                             <a
                               href={prodUrl}
                               target="_blank"
@@ -505,7 +592,7 @@ export default function CafeteraChatWidget() {
                               }
                               className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400 transition"
                             >
-                              <span>🛒 Ver precio hoy en {storeName}</span>
+                              <span>🛒 {ctaText}</span>
                               <span>↗</span>
                             </a>
                           </div>

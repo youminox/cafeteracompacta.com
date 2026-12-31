@@ -47,104 +47,371 @@ export interface AmazonProductCard {
   badge: string;
   title: string;
   subtitle: string;
-  rating: string;
-  reviewsCount: string;
   urlUS: string;
   urlES: string;
+  image?: string | null;
+  priceDisplay?: string | null;
+  listPriceDisplay?: string | null;
+  savingsPercentage?: number | null;
+  inStock?: boolean;
+  isOutOfStock?: boolean;
+  ctaLabel?: string | null;
 }
 
-const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
+interface CatalogAmazonProduct extends AmazonProductCard {
+  queryES: string;
+  asinES?: string;
+}
+
+interface AmazonLiveItem {
+  asin?: string | null;
+  title?: string | null;
+  detail_page_url?: string | null;
+  image_large_url?: string | null;
+  image_medium_url?: string | null;
+  price_display?: string | null;
+  list_price_display?: string | null;
+  savings_percentage?: number | null;
+  availability_type?: string | null;
+  in_stock?: boolean;
+  is_out_of_stock?: boolean;
+}
+
+const AMAZON_PRODUCTS: Record<string, CatalogAmazonProduct> = {
   "casabrews-cm5418": {
     id: "casabrews-cm5418",
     badge: "🏆 #1 Más Vendida Amazon US · Manómetro 20 Bar",
-    title: "CASABREWS CM5418 — Cafetera Espresso Compacta 20 Bar en Acero Inoxidable con Manómetro",
+    title:
+      "CASABREWS CM5418 — Cafetera Espresso Compacta 20 Bar en Acero Inoxidable con Manómetro",
     subtitle:
       "Solo 15 cm de ancho, manómetro de presión frontal en vivo, lanceta de vapor articulada y portafiltro de 51 mm (3 orejas).",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("CASABREWS CM5418 Espresso Machine 20 Bar Stainless Steel")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("CASABREWS CM5418 Cafetera Espresso 20 Bar Acero Inoxidable")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "CASABREWS CM5418 Cafetera Espresso 20 Bar Acero Inoxidable",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "CASABREWS CM5418 Espresso Machine 20 Bar Stainless Steel"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "CASABREWS CM5418 Cafetera Espresso 20 Bar Acero Inoxidable"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver CASABREWS CM5418 en Amazon",
   },
   "breville-bambino": {
     id: "breville-bambino",
     badge: "⚡ Mejor Calidad Barista · Lista en 3 Segundos",
-    title: "Breville Bambino (BES450) — Cafetera Espresso Compacta ThermoJet con Portafiltro 54 mm",
+    title:
+      "Breville Bambino (BES450) — Cafetera Espresso Compacta ThermoJet con Portafiltro 54 mm",
     subtitle:
       "Calienta en 3 segundos (ThermoJet), control electrónico PID a 93 °C, válvula OPV a 9 bares reales y grupo de 54 mm.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Breville Bambino Espresso Machine BES450BSS")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Sage the Bambino Cafetera Espresso Compacta Acero Inoxidable")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Sage the Bambino Cafetera Espresso Compacta Acero Inoxidable",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Breville Bambino Espresso Machine BES450BSS"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Sage the Bambino Cafetera Espresso Compacta Acero Inoxidable"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Breville / Sage Bambino en Amazon",
   },
   "delonghi-dedica-arte": {
     id: "delonghi-dedica-arte",
     badge: "🇮🇹 Mejor Diseño Slim 15 cm · Lanceta MyLatte Art",
-    title: "De’Longhi Dedica Arte (EC885M) — Cafetera Espresso Ultra-Delgada 15 cm con Lanceta Barista",
+    title:
+      "De’Longhi Dedica Arte (EC885M) — Cafetera Espresso Ultra-Delgada 15 cm con Lanceta Barista",
     subtitle:
       "Chasis metálico de 14.9 cm de ancho con lanceta de vapor comercial MyLatte Art, jarra de leche, tamper metálico y grupo de 51 mm.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("De'Longhi Dedica Arte Espresso Machine EC885M")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("De'Longhi Dedica Arte EC885.M Cafetera Espresso")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "De'Longhi Dedica Arte EC885.M Cafetera Espresso",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "De'Longhi Dedica Arte Espresso Machine EC885M"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "De'Longhi Dedica Arte EC885.M Cafetera Espresso"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver De’Longhi Dedica Arte en Amazon",
   },
   "breville-bambino-plus": {
     id: "breville-bambino-plus",
     badge: "🥛 Mejor Espumador Automático · Vapor MilQ",
-    title: "Breville Bambino Plus (BES500) — Espresso Compacta con Espumador de Leche Automático MilQ",
+    title:
+      "Breville Bambino Plus (BES500) — Espresso Compacta con Espumador de Leche Automático MilQ",
     subtitle:
       "ThermoJet de 3 s + vaporizador automático MilQ manos libres con sensor térmico + válvula solenoide de 3 vías.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Breville Bambino Plus Espresso Machine BES500BSS")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Sage the Bambino Plus Cafetera Espresso Automática")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Sage the Bambino Plus Cafetera Espresso Automática",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Breville Bambino Plus Espresso Machine BES500BSS"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Sage the Bambino Plus Cafetera Espresso Automática"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Breville / Sage Bambino Plus en Amazon",
   },
   "baratza-encore-esp": {
     id: "baratza-encore-esp",
     badge: "⚙️ #1 Molino Compacto para Espresso · Micro-Pasos 1-20",
-    title: "Baratza Encore ESP — Molino de Café Compacto de Muelas Cónicas Especial para Espresso",
+    title:
+      "Baratza Encore ESP — Molino de Café Compacto de Muelas Cónicas Especial para Espresso",
     subtitle:
       "20 micro-ajustes de alta resolución para calibrar espresso en tu Bambino, Dedica o Casabrews + 20 ajustes para filtro.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Baratza Encore ESP Electric Conical Burr Coffee Grinder")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Baratza Encore ESP Molinillo de Café Espresso")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Baratza Encore ESP Molinillo de Café Espresso",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Baratza Encore ESP Electric Conical Burr Coffee Grinder"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Baratza Encore ESP Molinillo de Café Espresso"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Baratza Encore ESP en Amazon",
   },
   "fellow-opus": {
     id: "fellow-opus",
     badge: "🖤 Molino Minimalista y Silencioso · 41+ Ajustes",
-    title: "Fellow Opus Conical Burr Grinder — Molino de Café Compacto Antiestático para Espresso",
+    title:
+      "Fellow Opus Conical Burr Grinder — Molino de Café Compacto Antiestático para Espresso",
     subtitle:
       "Solo 12.9 cm de ancho con muelas C6-40 de 6 cuchillas, tecnología antiestática y tolva Single Dose.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Fellow Opus Conical Burr Coffee Grinder Espresso")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Fellow Opus Molinillo de Café Muelas Cónicas Espresso")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Fellow Opus Molinillo de Café Muelas Cónicas Espresso",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Fellow Opus Conical Burr Coffee Grinder Espresso"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Fellow Opus Molinillo de Café Muelas Cónicas Espresso"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Fellow Opus en Amazon",
   },
   "dreo-baristamaker": {
     id: "dreo-baristamaker",
     badge: "🎨 #1 Espumador para Latte Art · Leche Entera y Avena",
-    title: "Dreo BaristaMaker Milk Frother — Espumador de Leche Inteligente para Microespuma y Latte Art",
+    title:
+      "Dreo BaristaMaker Milk Frother — Espumador de Leche Inteligente para Microespuma y Latte Art",
     subtitle:
       "Impulsor patentado de 2 etapas y jarra de acero inoxidable que crea microespuma de 0.5 mm a 65 °C para dibujar Latte Art.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Dreo BaristaMaker Milk Frother Latte Art Microfoam")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Dreo BaristaMaker Espumador de Leche Latte Art")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Dreo BaristaMaker Espumador de Leche Latte Art",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Dreo BaristaMaker Milk Frother Latte Art Microfoam"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Dreo BaristaMaker Espumador de Leche Latte Art"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Dreo BaristaMaker en Amazon",
   },
   "timemore-mini-scale": {
     id: "timemore-mini-scale",
     badge: "⚖️ Cabe en Bandeja Bambino/Dedica · 0.1g + Auto-Timer",
-    title: "TIMEMORE Black Mirror Mini / SearchPean Tiny 2S — Báscula Digital Compacta para Espresso",
+    title:
+      "TIMEMORE Black Mirror Mini / SearchPean Tiny 2S — Báscula Digital Compacta para Espresso",
     subtitle:
       "Báscula ultra-delgada (~10×10 cm) con sensibilidad de 0.1 g y cronómetro automático al caer la primera gota.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Mini Espresso Scale with Timer 0.1g Rechargeable")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Báscula Café Espresso Mini con Temporizador 0.1g USB")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Báscula Café Espresso Mini con Temporizador 0.1g USB",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Mini Espresso Scale with Timer 0.1g Rechargeable"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Báscula Café Espresso Mini con Temporizador 0.1g USB"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Báscula Mini Espresso en Amazon",
   },
   "kit-51mm-bottomless": {
     id: "kit-51mm-bottomless",
     badge: "🔩 Upgrade 51 mm (3 Orejas) · Compatible Casabrews & Dedica",
-    title: "Portafiltro Bottomless 51 mm (3 Orejas) + Tamper Calibrado 51 mm + WDT y Embudo Magnético",
+    title:
+      "Portafiltro Bottomless 51 mm (3 Orejas) + Tamper Calibrado 51 mm + WDT y Embudo Magnético",
     subtitle:
       "Kit completo de 51 mm (3 orejas) compatible con CASABREWS CM5418 y De’Longhi Dedica Arte EC885M / EC685M.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("51mm Bottomless Portafilter 3 Ears Delonghi Dedica Casabrews")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Portafiltro Sin Fondo 51mm 3 Orejas Delonghi Dedica Casabrews")}&tag=${AMAZON_TAG_ES}`,
+    queryES: "Portafiltro Sin Fondo 51mm 3 Orejas Delonghi Dedica Casabrews",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "51mm Bottomless Portafilter 3 Ears Delonghi Dedica Casabrews"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Portafiltro Sin Fondo 51mm 3 Orejas Delonghi Dedica Casabrews"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Accesorios 51 mm en Amazon",
   },
   "kit-54mm-breville": {
     id: "kit-54mm-breville",
     badge: "🎯 Upgrade 54 mm (53.3 mm) · Compatible Breville Bambino",
-    title: "Portafiltro Bottomless 54 mm + Tamper Calibrado Normcore V4 (53.3 mm) + Embudo y Puck Screen",
+    title:
+      "Portafiltro Bottomless 54 mm + Tamper Calibrado Normcore V4 (53.3 mm) + Embudo y Puck Screen",
     subtitle:
       "Accesorios de precisión diseñados al milímetro para el grupo de 54 mm de la Breville Bambino y Bambino Plus.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("54mm Bottomless Portafilter and 53.3mm Calibrated Tamper Breville Bambino")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Portafiltro Sin Fondo 54mm y Tamper Calibrado 53.3mm Sage Bambino")}&tag=${AMAZON_TAG_ES}`,
+    queryES:
+      "Portafiltro Sin Fondo 54mm y Tamper Calibrado 53.3mm Sage Bambino",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "54mm Bottomless Portafilter and 53.3mm Calibrated Tamper Breville Bambino"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Portafiltro Sin Fondo 54mm y Tamper Calibrado 53.3mm Sage Bambino"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Accesorios 54 mm en Amazon",
   },
 };
+
+function computeStockFlags(item: AmazonLiveItem): {
+  inStock: boolean;
+  isOutOfStock: boolean;
+} {
+  if (
+    typeof item.in_stock === "boolean" &&
+    typeof item.is_out_of_stock === "boolean"
+  ) {
+    return { inStock: item.in_stock, isOutOfStock: item.is_out_of_stock };
+  }
+  const avail = String(item.availability_type || "").toUpperCase();
+  const isOutOfStock =
+    avail === "OUT_OF_STOCK" ||
+    avail === "UNAVAILABLE" ||
+    avail === "PREORDER_UNAVAILABLE";
+  const inStock =
+    !isOutOfStock &&
+    (avail === "IN_STOCK" ||
+      avail === "IN_STOCK_SCARCE" ||
+      Boolean(item.price_display));
+  return { inStock, isOutOfStock };
+}
+
+async function fetchLiveAmazonESItem(
+  prod: CatalogAmazonProduct
+): Promise<AmazonLiveItem | null> {
+  const nowIso = new Date().toISOString();
+
+  // 1. Check amazon_products_cache by ASIN if present
+  if (prod.asinES) {
+    try {
+      const { data: cachedItem } = await supabase
+        .from("amazon_products_cache")
+        .select(
+          "asin,title,detail_page_url,image_large_url,image_medium_url,price_display,list_price_display,savings_percentage,availability_type"
+        )
+        .eq("country", "ES")
+        .eq("partner_tag", AMAZON_TAG_ES)
+        .eq("asin", prod.asinES.toUpperCase())
+        .gt("expires_at", nowIso)
+        .maybeSingle();
+
+      if (cachedItem) {
+        return cachedItem as AmazonLiveItem;
+      }
+    } catch {
+      // silent fallback
+    }
+  }
+
+  // 2. Check amazon_search_cache by canonical query_key
+  const cleanKeywords = prod.queryES.trim().slice(0, 140);
+  const queryKey = `all:${cleanKeywords.toLowerCase()}`;
+  try {
+    const { data: cachedSearch } = await supabase
+      .from("amazon_search_cache")
+      .select("items")
+      .eq("country", "ES")
+      .eq("partner_tag", AMAZON_TAG_ES)
+      .eq("query_key", queryKey)
+      .gt("expires_at", nowIso)
+      .maybeSingle();
+
+    if (
+      cachedSearch &&
+      Array.isArray(cachedSearch.items) &&
+      cachedSearch.items.length > 0
+    ) {
+      const items = cachedSearch.items as AmazonLiveItem[];
+      const preferred =
+        items.find((it) => computeStockFlags(it).inStock) || items[0];
+      if (preferred) return preferred;
+    }
+  } catch {
+    // silent fallback
+  }
+
+  // 3. Call amazon-products Edge Function (action: "search", limit: 1, timeout 2200ms)
+  if (!SUPABASE_URL) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2200);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/amazon-products`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(SUPABASE_SERVICE_ROLE_KEY
+          ? { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` }
+          : {}),
+      },
+      body: JSON.stringify({
+        action: "search",
+        country: "ES",
+        partner_tag: AMAZON_TAG_ES,
+        keywords: cleanKeywords,
+        limit: 1,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    if (data && Array.isArray(data.results) && data.results.length > 0) {
+      return data.results[0] as AmazonLiveItem;
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function enrichRecommendedProducts(
+  products: CatalogAmazonProduct[],
+  region: "ES" | "US"
+): Promise<AmazonProductCard[]> {
+  if (region !== "ES") {
+    return products.map((p) => ({
+      id: p.id,
+      badge: p.badge,
+      title: p.title,
+      subtitle: p.subtitle,
+      urlUS: p.urlUS,
+      urlES: p.urlES,
+      ctaLabel: p.ctaLabel || "Ver precio hoy en Amazon.com",
+    }));
+  }
+
+  return Promise.all(
+    products.map(async (p): Promise<AmazonProductCard> => {
+      const base: AmazonProductCard = {
+        id: p.id,
+        badge: p.badge,
+        title: p.title,
+        subtitle: p.subtitle,
+        urlUS: p.urlUS,
+        urlES: p.urlES,
+        ctaLabel: p.ctaLabel || "Ver precio hoy en Amazon.es",
+      };
+
+      const live = await fetchLiveAmazonESItem(p);
+      if (!live) return base;
+
+      const { inStock, isOutOfStock } = computeStockFlags(live);
+      const image = live.image_large_url || live.image_medium_url || null;
+      const priceDisplay = live.price_display || null;
+      const listPriceDisplay = live.list_price_display || null;
+      const savingsPercentage =
+        typeof live.savings_percentage === "number"
+          ? live.savings_percentage
+          : null;
+      const urlES = live.detail_page_url || p.urlES;
+      const ctaLabel = priceDisplay
+        ? `Ver oferta (${priceDisplay}) en Amazon.es`
+        : p.ctaLabel || "Ver en Amazon.es";
+
+      return {
+        ...base,
+        image,
+        priceDisplay,
+        listPriceDisplay,
+        savingsPercentage,
+        inStock,
+        isOutOfStock,
+        urlES,
+        ctaLabel,
+      };
+    })
+  );
+}
 
 function calculateCostUsd(
   model: string,
@@ -369,7 +636,7 @@ Deno.serve(async (req: Request) => {
       return json({ success: true, count: rows.length });
     }
 
-    // 1. Load live config (Default: gpt-4o-mini as requested by user)
+    // 1. Load live config
     const { data: configRow } = await supabase
       .from("cafetera_chat_config")
       .select("*")
@@ -465,7 +732,7 @@ Deno.serve(async (req: Request) => {
     const visitorId = String(
       body.visitor_id || "cc-" + crypto.randomUUID().slice(0, 8)
     ).slice(0, 80);
-    const region = body.region === "ES" ? "ES" : "US";
+    const region: "ES" | "US" = body.region === "ES" ? "ES" : "US";
     const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
     const pageUrl = String(body.page_url || SITE + "/").slice(0, 500);
     const userAgent = String(
@@ -549,8 +816,9 @@ Deno.serve(async (req: Request) => {
 
 Tu doble misión es:
 1. RESPONDER TODAS LAS DUDAS DEL USUARIO con precisión barista:
-   - Comparar CASABREWS CM5418, Breville Bambino BES450, Breville Bambino Plus BES500 (vapor automático MilQ + solenoide) y De’Longhi Dedica Arte EC885M.
+   - Comparar CASABREWS CM5418 (15 cm, 20 Bar con manómetro frontal, portafiltro 51 mm 3 orejas), Breville/Sage Bambino BES450 (19.5 cm, ThermoJet 3 segundos, PID digital + válvula OPV 9 bares reales, portafiltro 54 mm / tamper 53.3 mm), Breville/Sage Bambino Plus BES500 (vapor automático MilQ + solenoide) y De’Longhi Dedica Arte EC885M (14.9 cm ultra-delgada, lanceta profesional MyLatte Art, 51 mm 3 orejas).
    - Recomendar molinos (Baratza Encore ESP, Fellow Opus, Turin DF54, KINGrinder K6), espumadores (Dreo BaristaMaker, Subminimal NanoFoamer), básculas mini (TIMEMORE Black Mirror Mini 0.1g) y accesorios compatibles cuidando siempre los milímetros (51 mm vs 54 mm vs 58 mm).
+   - No inventes precios exactos en tu respuesta de texto; remite al usuario a las tarjetas con disponibilidad y precio actualizado en ${storeName}.
    - Enlazar en tu respuesta a entre 1 y 3 guías de nuestro listado inferior usando Markdown exacto: [Título](${SITE}/categoria/slug/) e incluir sus slugs en "recommended_slugs".
 2. AYUDAR ACTIVAMENTE A QUE COMPREN EL PRODUCTO IDEAL EN AMAZON (${storeName}):
    - Recomienda siempre la cafetera, molino o accesorio exacto de nuestro CATÁLOGO AMAZON OFICIAL de abajo.
@@ -633,9 +901,16 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
     const productIds: string[] = Array.isArray(parsed.recommended_product_ids)
       ? parsed.recommended_product_ids.slice(0, 2)
       : ["casabrews-cm5418"];
-    const recommendedProducts: AmazonProductCard[] = productIds
+    const baseProducts: CatalogAmazonProduct[] = productIds
       .map((id) => AMAZON_PRODUCTS[id])
-      .filter((p): p is AmazonProductCard => Boolean(p));
+      .filter((p): p is CatalogAmazonProduct => Boolean(p));
+    const effectiveProducts =
+      baseProducts.length > 0
+        ? baseProducts
+        : [AMAZON_PRODUCTS["casabrews-cm5418"]];
+
+    const recommendedProducts: AmazonProductCard[] =
+      await enrichRecommendedProducts(effectiveProducts, region);
 
     const suggestedOptions: string[] = Array.isArray(parsed.suggested_options)
       ? parsed.suggested_options
@@ -663,6 +938,7 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
         role: "assistant",
         content: replyText,
         recommended_articles: recommendedArticles,
+        recommended_products: recommendedProducts,
         suggested_options: suggestedOptions,
         model: activeModel,
         prompt_tokens: promptTokens,

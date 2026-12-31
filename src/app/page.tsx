@@ -20,7 +20,7 @@ import MomentsCarousel, { type Moment } from "@/components/home/MomentsCarousel"
 import CoffeeCornerCalculator, {
   type EspressoMachineTier,
 } from "@/components/home/CoffeeCornerCalculator";
-import { getContextualAmazonProducts } from "@/lib/amazon";
+import { CATALOG, type AmazonProductRecommendation } from "@/lib/amazon";
 import {
   SITE_URL,
   OG_DEFAULT,
@@ -370,11 +370,27 @@ export default function Home() {
     if (!a.isPillar && !popular.includes(a)) popular.push(a);
   }
 
-  const homeAmazon = getContextualAmazonProducts(
-    "home",
-    "mejores-cafeteras-y-accesorios",
-    "Mejores Cafeteras Espresso Compactas en Amazon"
-  );
+  const homeAmazon: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    products: [
+      AmazonProductRecommendation,
+      AmazonProductRecommendation,
+      AmazonProductRecommendation,
+    ];
+    vsCompetitor: AmazonProductRecommendation;
+  } = {
+    sectionTitle:
+      "Top 3 Cafeteras Espresso Compactas Más Recomendadas en Amazon EE. UU. y España",
+    sectionSubtitle:
+      "Compara CASABREWS CM5418, Breville/Sage Bambino y De’Longhi Dedica Arte: medidas reales en encimera, portafiltro, calentamiento y ofertas verificadas.",
+    products: [
+      CATALOG.CASABREWS_CM5418,
+      CATALOG.BREVILLE_BAMBINO,
+      CATALOG.DELONGHI_DEDICA_ARTE,
+    ],
+    vsCompetitor: CATALOG.BREVILLE_BAMBINO,
+  };
 
   return (
     <>
@@ -877,6 +893,7 @@ export default function Home() {
               sectionTitle={homeAmazon.sectionTitle}
               sectionSubtitle={homeAmazon.sectionSubtitle}
               products={homeAmazon.products}
+              vsCompetitor={homeAmazon.vsCompetitor}
               source="home"
             />
           </div>
