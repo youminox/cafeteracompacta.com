@@ -38,7 +38,7 @@ export default function CoffeeCornerCalculator({
 }) {
   const [k, setK] = useState(options[0].key);
   const [cupsPerDay, setCupsPerDay] = useState(2);
-  const [region, setRegion] = useState<AmazonStoreRegion>("US");
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
 
   useEffect(() => {
     setRegion(detectUserAmazonRegion());
